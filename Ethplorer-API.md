@@ -221,7 +221,7 @@ Request:
 
 Additional params
 
-    type:      show operations of specified type only
+    type:      show operations of specified type only ( default = transfer)
     limit:     maximum number of operations [1 - 1000, default = 10]
     timestamp: starting offset for operations [optional, unix timestamp]
 
@@ -233,7 +233,7 @@ Additional params
                 timestamp:       # operation timestamp
                 transactionHash: # transaction hash
                 tokenInfo:       # token data (same format as token info),
-                type:            # operation type (transfer, approve, issuance, mint, burn, etc),
+                type:            # operation type (transfer, approve, issuance, mint, burn, etc), 
                 address:         # operation target address (if one),
                 from:            # source address (if two addresses involved),
                 to:              # destination address (if two addresses involved),
