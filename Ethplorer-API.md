@@ -354,14 +354,11 @@ Shows top 50 tokens by capitalization:
 
 ### Get top tokens
 
+Shows top 50 of the most active tokens for the last 30 days period:
+
 **Request**
 
     /getTopTokens
-
-Additional params
-
-    period:  show tokens for specified days period only [optional, 30 days if not set, max. is 30 days for free API key]
-    limit:   maximum number of tokens [1 - 50, default = 50]
 
 **Response**
 
@@ -375,8 +372,6 @@ Additional params
     }
 
 **Examples**
-
-Shows top 50 of the most active tokens for the last 30 days period:
 
     /getTopTokens?apiKey=freekey
 ***
