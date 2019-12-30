@@ -13,9 +13,8 @@ If you need more data or highload of service – [contact us](http://bit.ly/ethp
 ### Freekey limits
 
     Requests allowed: 5 per second, 50/min, 200/24hour, 3000/week.
-    Denied requests increase your requests count also. 
-
     Freekey allows to easy start developing a project. It's not recommended to use freekey in a product mode. 
+<!--    Denied requests increase your requests count also. -->    
     
 <!--
     Requests per second: 0.5 (1 request per 2 seconds)
