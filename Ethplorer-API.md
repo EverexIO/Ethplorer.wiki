@@ -12,10 +12,17 @@ If you need more data or highload of service – [contact us](http://bit.ly/ethp
 
 ### Freekey limits
 
+    Requests allowed: 5 per second, 50/min, 200/24hour, 3000/week.
+    Denied requests increase your requests count also. 
+
+    Freekey allows to easy start developing a project. It's not recommended to use freekey in a product mode. 
+    
+<!--
     Requests per second: 0.5 (1 request per 2 seconds)
     Max count of transactions/operations in response: 10
     Max age for timestamp parameter: 30 days
     getAddressInfo method: 1 request per 6 second
+-->
 
 ### Personal key limits
 
