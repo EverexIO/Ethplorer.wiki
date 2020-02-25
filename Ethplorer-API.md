@@ -51,6 +51,7 @@ _Each request should have a mandatory `apiKey` parameter._
 
 ## API Methods
 
+* [getLastBlock](#get-last-block)
 * [getTokenInfo](#get-token-info)
 * [getAddressInfo](#get-address-info)
 * [getTxInfo](#get-transaction-info)
@@ -67,6 +68,25 @@ _Each request should have a mandatory `apiKey` parameter._
 
 * [Error response](#error-response)
 
+***
+
+### Get last block
+
+**Request**
+
+    /getLastBlock
+
+***Response***
+
+    {
+        lastBlock:     # last scanned block number,
+    }
+
+**Examples**
+
+Request:
+
+    /getLastBlock?apiKey=freekey
 ***
 
 ### Get token info
