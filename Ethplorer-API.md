@@ -14,7 +14,7 @@ Also, we would much appreciate “Powered by [Ethplorer.io](https://ethplorer.io
 
     Requests are limited to 5 per second, 50/min, 200/hour, 2000/24hours, 3000/week.
     Max age for timestamp parameter: 30 days
-    Freekey helps to easily start developing your project. 
+_Freekey helps to easily start developing your project._
 _It's not recommended to use freekey in a product mode._
 
 <!--    Denied requests are counted towards these limits. -->    
