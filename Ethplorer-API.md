@@ -4,10 +4,8 @@ Ethplorer’s API is useful to get information about Ethereum tokens, balances, 
 
 Free API-Key is `freekey`. Please do not overload the servers. 
 
-Good idea is to make links to details of transactions directly to Ethplorer's pages.
+Good idea is to make links to details of transactions/addresses directly to Ethplorer's pages.
 Also, we would much appreciate “Powered by [Ethplorer.io](https://ethplorer.io)” backlink on your pages.
-
-If you need more data or highload of service – [contact us](http://bit.ly/ethp-contact) to get personal API key (it's free of charge). 
 
 ## API Keys Limits
 >**Please do not exceed the limits or you'll be banned**
@@ -17,7 +15,8 @@ If you need more data or highload of service – [contact us](http://bit.ly/ethp
     Requests are limited to 5 per second, 50/min, 200/hour, 2000/24hours, 3000/week.
     Max age for timestamp parameter: 30 days
     Freekey helps to easily start developing your project. 
-    It's not recommended to use freekey in product mode.
+_It's not recommended to use freekey in a product mode._
+
 <!--    Denied requests are counted towards these limits. -->    
     
 <!--
@@ -32,16 +31,25 @@ If you need more data or highload of service – [contact us](http://bit.ly/ethp
     Requests per second: 10
     Max count of transactions/operations in response: 1000
     Max age for timestamp parameter: 1 year
-    *Limits may be increased by request.
-
+<!--    *Limits may be increased by request.
+-->
+_[Apply there](http://bit.ly/ethp-contact) to **get a personal API key** (it's free of charge)._
 
 
 
 # API Index
-API's server address: https://api.ethplorer.io/, method GET.
-Each request should have a mandatory apiKey parameter.
 
-## Methods
+## Servers, Mainnet/Testnet
+Target domains: 
+
+    https://api.ethplorer.io/ for mainnet
+    https://kovan-api.ethplorer.io/ for testnet (Kovan)
+
+    Method GET
+_Each request should have a mandatory `apiKey` parameter._
+
+
+## API Methods
 
 * [getTokenInfo](#get-token-info)
 * [getAddressInfo](#get-address-info)
