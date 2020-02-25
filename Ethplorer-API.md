@@ -87,6 +87,11 @@ _Each request should have a mandatory `apiKey` parameter._
 Request:
 
     /getLastBlock?apiKey=freekey
+Response:
+
+    {
+        lastBlock: 9553012
+    }
 ***
 
 ### Get token info
