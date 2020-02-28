@@ -2,9 +2,9 @@ Ethplorer’s API is useful to get information about Ethereum tokens, balances, 
 
 >By using Ethplorer code fully or partially, API, widgets or any other service on your website or app you hereby agree with [Terms of Usage and Privacy Policy](https://ethplorer.io/privacy)
 
-Free API-Key is `freekey`. Please do not overload the servers. 
+Free API-Key is `freekey`. Please do not overload the servers.
 
-Good idea is to make links to details of transactions/addresses directly to Ethplorer's pages.
+For full details about the transactions/addresses, it is a good idea to make direct links to the pages on Ethplorer's website.
 Also, we would much appreciate “Powered by [Ethplorer.io](https://ethplorer.io)” backlink on your pages.
 
 ## API Keys Limits
@@ -17,8 +17,8 @@ Also, we would much appreciate “Powered by [Ethplorer.io](https://ethplorer.io
 _Freekey helps to easily start developing your project._
 _It's not recommended to use freekey in a product mode._
 
-<!--    Denied requests are counted towards these limits. -->    
-    
+<!--    Denied requests are counted towards these limits. -->
+
 <!--
     Requests per second: 0.5 (1 request per 2 seconds)
     Max count of transactions/operations in response: 10
@@ -33,14 +33,14 @@ _It's not recommended to use freekey in a product mode._
     Max age for timestamp parameter: 1 year
 <!--    *Limits may be increased by request.
 -->
-_[Apply there](http://bit.ly/ethp-contact) to **get a personal API key** (it's free of charge)._
+_[Apply here](http://bit.ly/ethp-contact) to **get a personal API key** (it's free!)._
 
 
 
 # API Index
 
 ## Servers, Mainnet/Testnet
-Target domains: 
+Target domains:
 
     https://api.ethplorer.io/ for mainnet
     https://kovan-api.ethplorer.io/ for testnet (Kovan)
@@ -67,6 +67,7 @@ _Each request should have a mandatory `apiKey` parameter._
 ## Errors
 
 * [Error response](#error-response)
+* [Error codes](#error-codes)
 
 ***
 
@@ -137,34 +138,32 @@ Response:
 
 Request:
 
-    /getTokenInfo/0xe94327d07fc17907b4db788e5adf2ed424addff6?apiKey=freekey
+    /getTokenInfo/0xf3db5fa2c66b7af3eb0c0b782510816cbe4813b8?apiKey=freekey
 Response:
 
     {
-        address:             "0xe94327d07fc17907b4db788e5adf2ed424addff6",
-        totalSupply:         "11000000000000000000000000",
-        name:                "Reputation",
-        symbol:              "REP",
-        decimals:            "18",
+        address:             "0xf3db5fa2c66b7af3eb0c0b782510816cbe4813b8",
+        totalSupply:         "250000000000",
+        name:                "Everex",
+        symbol:              "EVX",
+        decimals:            "4",
         price: {
-            rate:            32.2496,
+            rate:            0.230116419553,
             currency:        'USD',
-            diff:            6.55,
-            diff7d:          1.94,
+            diff:            -4.16,
+            diff7d:          -22.43,
             diff30d:         -3.7029295574431,
-            marketCapUsd:    "354745600.0",
-            availableSupply: "11000000.0",
-            volume24h:       "8022040.0"
-            ts:              1531916367
+            marketCapUsd:    5223642.7238531,
+            availableSupply: 22700000,
+            volume24h:       962488.940022787
+            ts:              1582883824
         },
-        owner:               "0x7e614ec62cfd5761f20a9c5a2fe2bc0ac7431918",
-        countOps:            224666,
-        totalIn:             20921963137,
-        totalOut:            17901963137,
-        transfersCount:	     224666,
-        holdersCount:        37472,
+        owner:               "0x73fdd81b897edae0dd8323958982dc4da50f470d",
+        countOps:            102917,
+        transfersCount:	     102917,
+        holdersCount:        6625,
         issuancesCount:      0,
-        lastUpdated:         1531896573
+        lastUpdated:         1582883592
     }
 ***
 
@@ -176,7 +175,7 @@ Response:
 Additional params
 
     token: show balances for specified token address only
-    showETHTotals: request total incoming and outcoming ETH values 
+    showETHTotals: request total incoming and outgoing ETH values [true/false, default = false]
 
 **Response**
 
@@ -202,7 +201,7 @@ Additional params
             },
             ...
         ],
-        countTxs:    # Total count of incoming and outcoming transactions (including creation one),
+        countTxs:    # Total count of incoming and outgoing transactions (including creation one),
     }
 
 **Examples**
@@ -276,7 +275,7 @@ Additional params
                 timestamp:       # operation timestamp
                 transactionHash: # transaction hash
                 tokenInfo:       # token data (same format as token info),
-                type:            # operation type (transfer, approve, issuance, mint, burn, etc), 
+                type:            # operation type (transfer, approve, issuance, mint, burn, etc),
                 address:         # operation target address (if one),
                 from:            # source address (if two addresses involved),
                 to:              # destination address (if two addresses involved),
@@ -328,9 +327,9 @@ Additional params
     }
 **Examples**
 
-Show last MKR token transfers for address 0x1f5006dff7e123d550abc8a4c46792518401fcaf:
+Show last transfers for address 0x1f5006dff7e123d550abc8a4c46792518401fcaf:
 
-    /getAddressHistory/0x1f5006dff7e123d550abc8a4c46792518401fcaf?apiKey=freekey&token=0xc66ea802717bfb9833400264dd12c2bceaa34a6d&type=transfer
+    /getAddressHistory/0x1f5006dff7e123d550abc8a4c46792518401fcaf?apiKey=freekey&type=transfer
 ***
 
 ### Get address transactions
@@ -373,13 +372,13 @@ Additional params
 
 Additional params
 
-    criteria: sort tokens by criteria [optional, trade - by trade volume, cap - by capitalization, count - by operations, default = trade]
+    criteria: sort tokens by criteria [optional, trade/cap/count, trade - by trade volume, cap - by capitalization, count - by operations, default = trade]
     limit:    maximum number of tokens [optional, 1 - 50, default = 50]
 
 **Response**
 
     {
-        tokens: [        
+        tokens: [
             {
                 # token data (same format as token info),
                 # token data by criteria and period (e.g. volume-7d-current - trade volume by latest 7 days, volume-7d-previous - trade volume by previous 7 days etc.)
@@ -406,7 +405,7 @@ Shows top 50 of the most active tokens for the last 30 days period:
 **Response**
 
     {
-        tokens: [        
+        tokens: [
             {
                 # token data (same format as token info)
             },
@@ -433,7 +432,7 @@ Additional params
 **Response**
 
     {
-        holders: [        
+        holders: [
             {
                 address:   # address of holder,
                 balance:   # token balance,
@@ -478,18 +477,9 @@ Additional params
     }
 **Examples**
 
-Show operations for token at address 0xff71cb760666ab06aa73f34995b42dd4b85ea07b:
+Show operations for token at address 0xf3db5fa2c66b7af3eb0c0b782510816cbe4813b8:
 
-    /getTokenHistoryGrouped/0xff71cb760666ab06aa73f34995b42dd4b85ea07b?apiKey=freekey
-***
-
-### Error response
-    {
-        error: {
-            code:    # error code (integer),
-            message: # error message
-        }
-    }
+    /getTokenHistoryGrouped/0xf3db5fa2c66b7af3eb0c0b782510816cbe4813b8?apiKey=freekey
 ***
 
 ### Get grouped token price history
@@ -548,3 +538,28 @@ Get price history for the token at address 0x48c80f1f4d53d5951e5d5438b54cba84f29
             message: # error message
         }
     }
+
+### Error codes
+
+|Code	|Message	|HTTP Status	|
+|---	|---	|---	|
+|	|	|	|
+|	|**Authentication**	|	|
+|1	|Invalid API Key	|401	|
+|133	|API key temporary suspended. Contact support.	|403	|
+|135	|Method disabled for this API key	|403	|
+|136	|getAddressHistory with token filter disabled for this API key	|403	|
+|	|	|	|
+|	|**System errors**	|	|
+|3	|Database connection failed	|503	|
+|999	|Internal Error	|503	|
+|	|	|	|
+|	|**Invalid parameters errors**	|	|
+|101	|Missing transaction hash	|400	|
+|102	|Invalid transaction hash format	|400	|
+|104	|Invalid address format	|406	|
+|108	|Invalid timestamp	|406	|
+|111	|Field `address` is required	|400	|
+|150	|Address is not a token contract	|400	|
+|404	|Transaction not found	|404	|
+|	|	|	|
