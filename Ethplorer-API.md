@@ -33,7 +33,7 @@ _It's not recommended to use freekey in a product mode._
     Max age for timestamp parameter: 1 year
 <!--    *Limits may be increased by request.
 -->
-_**For a free personal API key**, please sign up for **[Ethplorer account](https://ethplorer.io/wallet/#register)** and visit [API section](https://ethplorer.io/wallet/#api)._
+_**For a free personal API key**, please sign up for **[Ethplorer account](https://ethplorer.io/wallet/#register)** and visit [API Panel section](https://ethplorer.io/wallet/#api)._
 
 
 # API Index
