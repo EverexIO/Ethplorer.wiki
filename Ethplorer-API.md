@@ -1,4 +1,6 @@
-Ethplorer’s API is useful to get information about Ethereum tokens, balances, addresses, contracts, transactions and custom structures. There is no warranty for provided data.
+Ethplorer’s API is useful to get information about Ethereum tokens, balances, addresses, history of transactions, contracts and custom structures. There is no warranty for provided data.
+
+If you need to track a lot of addresses - check the [Bulk API Monitor](https://docs.ethplorer.io/monitor?from=apiDocs)
 
 >By using Ethplorer code fully or partially, API, widgets or any other service on your website or app you hereby agree with [Terms of Usage and Privacy Policy](https://ethplorer.io/privacy)
 
