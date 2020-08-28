@@ -19,22 +19,14 @@ Also, we would much appreciate “Powered by [Ethplorer.io](https://ethplorer.io
 _Freekey helps to easily start developing your project._
 _It's not recommended to use freekey in a product mode._
 
-<!--    Denied requests are counted towards these limits. -->
-
-<!--
-    Requests per second: 0.5 (1 request per 2 seconds)
-    Max count of transactions/operations in response: 10
-    Max age for timestamp parameter: 30 days
-    getAddressInfo method: 1 request per 6 second
--->
 
 ### Personal key limits
 
     Requests per second: 10
     Max count of transactions/operations in response: 1000
     Max age for timestamp parameter: 1 year
-<!--    *Limits may be increased by request.
--->
+_One API-key is assumed for one project. Creating several keys, ip addresses and exceeding the project limits is a violation, please do not do that. Remember about the [Bulk API](https://docs.ethplorer.io/monitor?from=apiDocs) for tracking a lot of addresses._
+
 _**For a free personal API key**, please sign up for **[Ethplorer account](https://ethplorer.io/wallet/#register)** and visit [API Panel section](https://ethplorer.io/wallet/#screen=api)._
 
 
