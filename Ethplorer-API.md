@@ -25,7 +25,7 @@ _It's not recommended to use freekey in a product mode._
     Requests per second: 10
     Max count of transactions/operations in response: 1000
     Max age for timestamp parameter: 1 year
-_One API-key is assumed for one project. Creating several keys, ip addresses and exceeding the project limits is a violation, please do not do that. Remember about the [Bulk API](https://docs.ethplorer.io/monitor?from=apiDocs) for tracking a lot of addresses._
+_Only one API-key should be used per project. Creating several keys, IP addresses, and exceeding the project limits violates our policy. Please do not do that. For multiple addresses tracking use [Bulk API](https://docs.ethplorer.io/monitor?from=apiDocs)_
 
 _**For a free personal API key**, please sign up for **[Ethplorer account](https://ethplorer.io/wallet/#register)** and visit [API Panel section](https://ethplorer.io/wallet/#screen=api)._
 
