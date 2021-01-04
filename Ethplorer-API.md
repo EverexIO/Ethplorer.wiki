@@ -225,6 +225,7 @@ Request:
         input:         # transaction input data (hex),
         gasLimit:      # gas limit set to this transaction,
         gasUsed:       # gas used for this transaction,
+        creates:       # address of created contract (if available),
         logs: [        # event logs
             {
                 address: # log record address
