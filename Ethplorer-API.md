@@ -440,7 +440,7 @@ Additional params
 
 Shows top 100 token holders:
 
-    /getTopTokenHolders/0xe94327d07fc17907b4db788e5adf2ed424addff6?apiKey=freekey&limit=100
+    /getTopTokenHolders/0xf3Db5Fa2C66B7aF3Eb0C0b782510816cbe4813b8?apiKey=freekey&limit=100
 ***
 
 ### Get grouped token history
