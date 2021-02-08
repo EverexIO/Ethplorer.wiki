@@ -14,10 +14,12 @@ Also, we would much appreciate “Powered by [Ethplorer.io](https://ethplorer.io
 
 ### Freekey limits
 
-    Requests are limited to 5 per second, 50/min, 200/hour, 2000/24hours, 3000/week.
-    Max age for timestamp parameter: 30 days
 _Freekey helps to easily start developing your project._
+
 _It's not recommended to use freekey in a product mode._
+
+    Requests are limited to 2 per second, 30/min, 200/hour, 1000/24hours, 3000/week.
+    Max age for timestamp parameter: 30 days
 
 
 ### Personal key limits
