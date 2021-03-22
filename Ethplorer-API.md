@@ -3,20 +3,18 @@ Ethplorer’s API is useful to get information about Ethereum tokens, balances, 
 If you need to track a lot of addresses - check the [Bulk API Monitor](https://docs.ethplorer.io/monitor?from=apiDocs)
 
 >By using Ethplorer code fully or partially, API, widgets or any other service on your website or app you hereby agree with [Terms of Usage and Privacy Policy](https://ethplorer.io/privacy)
+>
+>The API service is free, but you are required to place Ethplorer API reference on your page as a backlink(s) and information. Alternatively you can use Ethplorer’s direct links to transactions or addresses.
 
-Free API-Key is `freekey`. Please do not overload the servers.
 
-For full details about the transactions/addresses, it is a good idea to make direct links to the pages on Ethplorer's website.
-Also, we would much appreciate “Powered by [Ethplorer.io](https://ethplorer.io)” backlink on your pages.
 
 ## API Keys Limits
->**Please do not exceed the limits or you'll be banned**
 
 ### Freekey limits
 
-_Freekey helps to easily start developing your project._
+Free API-Key for development purposes is `freekey`. Please do not overload the servers.
 
-_It's not recommended to use freekey in a product mode._
+_Freekey helps to easily start developing your project. It's not recommended to use freekey in a product mode._
 
     Requests are limited to 2 per second, 30/min, 200/hour, 1000/24hours, 3000/week.
     Max age for timestamp parameter: 30 days
@@ -27,7 +25,7 @@ _It's not recommended to use freekey in a product mode._
     Requests per second: 10
     Max count of transactions/operations in response: 1000
     Max age for timestamp parameter: 1 year
-_Only one API-key should be used per project. Creating several keys, IP addresses, and exceeding the project limits violates our policy. Please do not do that. For multiple addresses tracking use [Bulk API](https://docs.ethplorer.io/monitor?from=apiDocs)_
+_Only one API-key should be used per project. Creating several keys, IP addresses, and exceeding the project limits violates our policy. Please do not do that. For multiple addresses tracking use the [Bulk API](https://docs.ethplorer.io/monitor?from=apiDocs)_
 
 _**For a free personal API key**, please sign up for **[Ethplorer account](https://ethplorer.io/wallet/#register)** and visit [API Panel section](https://ethplorer.io/wallet/#screen=api)._
 
