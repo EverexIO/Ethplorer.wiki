@@ -17,6 +17,7 @@ Free API-Key for development purposes is `freekey`. Please do not overload the s
 _Freekey helps to easily start developing your project. It's not recommended to use freekey in a product mode._
 
     Requests are limited to 2 per second, 30/min, 200/hour, 1000/24hours, 3000/week.
+    Max count of transactions/operations in response: 100
     Max age for timestamp parameter: 30 days
 
 
@@ -25,6 +26,7 @@ _Freekey helps to easily start developing your project. It's not recommended to 
     Requests per second: 10
     Max count of transactions/operations in response: 1000
     Max age for timestamp parameter: 1 year
+
 _Only one API-key should be used per project. Creating several keys, IP addresses, and exceeding the project limits violates our policy. Please do not do that. For multiple addresses tracking use the [Bulk API](https://docs.ethplorer.io/monitor?from=apiDocs)_
 
 _**For a free personal API key**, please sign up for **[Ethplorer account](https://ethplorer.io/wallet/#register)** and visit [API Panel section](https://ethplorer.io/wallet/#screen=api)._
@@ -299,7 +301,7 @@ Additional params
 
     token:     show only specified token address operations
     type:      show operations of specified type only
-    limit:     maximum number of operations [1 - 10, default = 10]
+    limit:     maximum number of operations [1 - 1000, default = 10]
     timestamp: starting offset for operations [optional, unix timestamp]
 
 **Response**
@@ -336,7 +338,7 @@ Returns list of address transactions.
 
 Additional params
 
-    limit:          maximum number of operations [1 - 50, default = 10]
+    limit:          maximum number of operations [1 - 1000, default = 10]
     timestamp:      starting offset for operations [optional, unix timestamp]
     showZeroValues: show transactions with zero ETH value, default = 0
 
