@@ -1,10 +1,10 @@
-Ethplorer’s API is useful to get information about Ethereum tokens, balances, addresses, history of transactions, contracts and custom structures. There is no warranty for provided data.
+Ethplorer’s API is useful to get information about Ethereum tokens, balances, addresses, history of transactions, contracts, and custom structures. There is no warranty for provided data.
 
 If you need to track a lot of addresses - check the [Bulk API Monitor](https://docs.ethplorer.io/monitor?from=apiDocs)
 
->By using Ethplorer code fully or partially, API, widgets or any other service on your website or app you hereby agree with [Terms of Usage and Privacy Policy](https://ethplorer.io/privacy)
+>By using Ethplorer code fully or partially, API, widgets, or any other service on your website or app you hereby agree with [Terms of Usage and Privacy Policy](https://ethplorer.io/privacy)
 >
->The API service is free, but you are required to place Ethplorer API reference on your page as a backlink(s) and information. Alternatively you can use Ethplorer’s direct links to transactions or addresses.
+>The API service is free, but you are required to place Ethplorer API reference on your page as a backlink(s) and information. Alternatively, you can use Ethplorer’s direct links to transactions or addresses.
 
 
 
@@ -177,20 +177,22 @@ Additional params
     {
         address: # address,
         ETH: {   # ETH specific information
-            balance:  # ETH balance
-            totalIn:  # Total incoming ETH value (showETHTotals parameter should be set to get this value)
-            totalOut: # Total outgoing ETH value (showETHTotals parameter should be set to get this value)
+            balance:    # ETH balance (integer, maybe slightly inaccurate on huge numbers)
+            rawBalance: # raw ETH balance (as is in the blockchain, integer in string format)
+            totalIn:    # Total incoming ETH value (showETHTotals parameter should be set to get this value)
+            totalOut:   # Total outgoing ETH value (showETHTotals parameter should be set to get this value)
         },
         contractInfo: {  # exists if specified address is a contract
            creatorAddress:  # contract creator address,
            transactionHash: # contract creation transaction hash,
            timestamp:       # contract creation timestamp
         },
-        tokenInfo:  # exists if specified address is a token contract address (same format as token info),
-        tokens: [   # exists if specified address has any token balances
+        tokenInfo:  # exists if the specified address is a token contract address (same format as token info),
+        tokens: [   # exists if the specified address has any token balances
             {
                 tokenInfo: # token data (same format as token info),
-                balance:   # token balance (as is, not reduced to a floating point value),
+                balance:    # token balance (integer, maybe slightly inaccurate on huge numbers)
+                rawBalance: # raw token balance (as is in the blockchain, integer in string format)
                 totalIn:   # total incoming token value
                 totalOut:  # total outgoing token value
             },
@@ -275,7 +277,7 @@ Additional params
                 address:         # operation target address (if one),
                 from:            # source address (if two addresses involved),
                 to:              # destination address (if two addresses involved),
-                value:           # operation value (as is, not reduced to a floating point value),
+                value:           # operation value
             },
             ...
         ]
@@ -316,7 +318,7 @@ Additional params
                 address:         # operation target address (if one),
                 from:            # source address (if two addresses involved),
                 to:              # destination address (if two addresses involved),
-                value:           # operation value (as is, not reduced to a floating point value),
+                value:           # operation value
             },
             ...
         ]
@@ -352,7 +354,7 @@ Additional params
             hash:            # transaction hash
             value:           # ETH value (as is, not reduced to a floating point value),
             input:           # input data
-            success:         # true if transactions was completed, false if failed
+            success:         # true if transactions were completed, false if failed
         },
     ]
 **Examples**
@@ -377,7 +379,7 @@ Additional params
         tokens: [
             {
                 # token data (same format as token info),
-                # token data by criteria and period (e.g. volume-7d-current - trade volume by latest 7 days, volume-7d-previous - trade volume by previous 7 days etc.)
+                # token data by criteria and period (e.g. volume-7d-current - trade volume by latest 7 days, volume-7d-previous - trade volume by previous 7 days, etc.)
             },
             ...
         ]
@@ -430,9 +432,9 @@ Additional params
     {
         holders: [
             {
-                address:   # address of holder,
+                address:   # address of the holder,
                 balance:   # token balance,
-                share:     # share of holder in percent
+                share:     # share of the holder in percent
             },
             ...
         ]
@@ -542,7 +544,7 @@ Get price history for the token at address 0x48c80f1f4d53d5951e5d5438b54cba84f29
 |	|	|	|
 |	|**Authentication**	|	|
 |1	|Invalid API Key	|401	|
-|133	|API key temporary suspended. Contact support.	|403	|
+|133	|API key temporarily suspended. Contact support.	|403	|
 |135	|Method disabled for this API key	|403	|
 |136	|getAddressHistory with token filter disabled for this API key	|403	|
 |	|	|	|
