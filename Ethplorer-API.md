@@ -1,50 +1,50 @@
-Ethplorer’s API is useful to get information about Ethereum tokens, balances, addresses, history of transactions, contracts, and custom structures. There is no warranty for provided data.
+Ethplorer’s API can be used to query information about Ethereum tokens, balances, addresses, history of transactions, contracts, and custom structures. There is no warranty for provided data.
 
-If you need to track a lot of addresses - check the [Bulk API Monitor](https://docs.ethplorer.io/monitor?from=apiDocs)
+For tracking many addresses at once, consider using the [Bulk API Monitor](https://docs.ethplorer.io/monitor?from=apiDocs).
 
->By using Ethplorer code fully or partially, API, widgets, or any other service on your website or app you hereby agree with [Terms of Usage and Privacy Policy](https://ethplorer.io/privacy)
+>By using Ethplorer code, APIs, or widgets, you hereby agree with the [Terms of Usage and Privacy Policy](https://ethplorer.io/privacy).
 >
->The API service is free, but you are required to place Ethplorer API reference on your page as a backlink(s) and information. Alternatively, you can use Ethplorer’s direct links to transactions or addresses.
+>The API service is offered for free, but you are required to place references to the Ethplorer API on your website. Alternatively, you can use Ethplorer’s direct links to transactions or addresses.
 
 
 
-## API Keys Limits
+## API Key Limits
 
 ### Freekey limits
 
-Free API-Key for development purposes is `freekey`. Please do not overload the servers.
+The free API key for development purposes is `freekey`. It is not recommended for production use.
 
-_Freekey helps to easily start developing your project. It's not recommended to use freekey in a product mode._
+Please do not overload the servers. See fair usage limits below:
 
     Requests are limited to 2 per second, 30/min, 200/hour, 1000/24hours, 3000/week.
-    Max count of transactions/operations in response: 100
-    Max age for timestamp parameter: 30 days
-
+    Max number of transactions/operations in response: 100
+    Max allowed timestamp age: 30 days
 
 ### Personal key limits
 
+_Only a single API key should be used per project. Creating several keys to exceed the limits violates our policy. For tracking many addresses, use the [Bulk API](https://docs.ethplorer.io/monitor?from=apiDocs)._
+
+**To get a free personal API key**, please sign up for an **[Ethplorer account](https://ethplorer.io/wallet/#register)** and visit the [API Panel section](https://ethplorer.io/wallet/#screen=api).
+
+See personal API key usage limits below:
+
     Requests per second: 10
-    Max count of transactions/operations in response: 1000
-    Max age for timestamp parameter: 1 year
-
-_Only one API-key should be used per project. Creating several keys, IP addresses, and exceeding the project limits violates our policy. Please do not do that. For multiple addresses tracking use the [Bulk API](https://docs.ethplorer.io/monitor?from=apiDocs)_
-
-_**For a free personal API key**, please sign up for **[Ethplorer account](https://ethplorer.io/wallet/#register)** and visit [API Panel section](https://ethplorer.io/wallet/#screen=api)._
-
+    Max number of transactions/operations in response: 1000
+    Max allowed timestamp age: 1 year
 
 # API Index
 
-## Servers, Mainnet/Testnet
-Target domains:
+## Servers
 
-    https://api.ethplorer.io/ for mainnet
-    https://kovan-api.ethplorer.io/ for testnet (Kovan)
-
-    Method GET
-_Each request should have a mandatory `apiKey` parameter._
-
+Ethplorer exposes the same endpoints for Ethereum Mainnet and the [Kovan Testnet](https://kovan-testnet.github.io/website/) at different base addresses:
+Network | Address
+--------|--------
+Ethereum Mainnet | https://api.ethplorer.io/
+Kovan Testnet | https://kovan-api.ethplorer.io/
 
 ## API Methods
+
+An API token must be provided in the `apiKey` URL parameter for all methods.
 
 * [getLastBlock](#get-last-block)
 * [getTokenInfo](#get-token-info)
@@ -68,6 +68,8 @@ _Each request should have a mandatory `apiKey` parameter._
 ***
 
 ### Get last block
+
+Returns the number of the last processed block on the chain.
 
 **Request**
 
@@ -93,6 +95,8 @@ Response:
 
 ### Get token info
 
+Returns information about a token defined by its contract address.
+
 **Request**
 
     /getTokenInfo/{address}
@@ -105,29 +109,30 @@ Response:
         name:                # token name,
         symbol:              # token symbol,
         decimals:            # number of significant digits,
-        price: {             # token price (false, if not available)
-            rate:            # current rate
-            currency:        # token price currency (USD)
-            diff:            # 24 hours rate difference (in percent)
-            diff7d:          # 7 days rate difference (in percent)
-            diff30d:         # 30 days rate difference (in percent)
-            marketCapUsd:    # market cap (USD)
-            availableSupply: # available supply
-            volume24h:       # 24 hours volume
-            ts:              # last rate update timestamp
+        price: {             # token price (false, if not available),
+            rate:            # current price in currency,
+            currency:        # token price currency (USD),
+            diff:            # 24 hours rate difference (in percent),
+            diff7d:          # 7 days rate difference (in percent),
+            diff30d:         # 30 days rate difference (in percent),
+            marketCapUsd:    # market cap (USD),
+            availableSupply: # available supply,
+            volume24h:       # 24 hours volume,
+            ts:              # last rate update timestamp,
         },
+        publicTags: []       # [optional] one or more tags from https://ethplorer.io/tag/,
         owner:               # token owner address,
-        countOps:            # total count of token operations
-        totalIn:             # total amount of incoming tokens
-        totalOut:            # total amount of outgoing tokens
-        transfersCount:      # total number of token operations
-        ethTransfersCount:   # total number of ethereum operations, optional
-        holdersCount:        # total numnber of token holders
-        issuancesCount:      # total count of token issuances
-        image:               # token image url, optional
-        description:         # token description, optional
-        website:             # token website url, optional
-        lastUpdated:         # last update timestamp
+        countOps:            # total count of token operations,
+        totalIn:             # total amount of incoming tokens,
+        totalOut:            # total amount of outgoing tokens,
+        transfersCount:      # total number of token operations,
+        ethTransfersCount:   # [optional] total number of ethereum operations,
+        holdersCount:        # total numnber of token holders,
+        issuancesCount:      # total count of token issuances,
+        image:               # [optional] token image url,
+        description:         # [optional] token description,
+        website:             # [optional] token website url,
+        lastUpdated:         # last updated timestamp,
     }
 
 **Examples**
@@ -165,25 +170,28 @@ Response:
 
 ### Get address info
 
+Returns information about an address.
+
 **Request**
 
-    /getAddressInfo/{address}
-Additional params
+    /getAddressInfo/{address}?token={contract address}&showETHTotals=false
 
-    token: show balances for specified token address only
-    showETHTotals: request total incoming and outgoing ETH values [true/false, default = false]
+Additional parameters:
+
+    token: {contract address}   # The response includes balances for all tokens in posession by the address, if any. To provide entries only for some token or tokens, specify them in the request URL.
+    showETHTotals: [true|false] # To add the total values of incoming and outgoing transactions for each token, set `showETHTotals` to `true`. Values are provided in **ETH**.
 
 **Response**
 
     {
         address: # address,
-        ETH: {   # ETH specific information
-            balance:    # ETH balance (integer, maybe slightly inaccurate on huge numbers)
-            rawBalance: # raw ETH balance (as is in the blockchain, integer in string format)
-            totalIn:    # Total incoming ETH value (showETHTotals parameter should be set to get this value)
-            totalOut:   # Total outgoing ETH value (showETHTotals parameter should be set to get this value)
+        ETH: {   # ETH specific information,
+            balance:    # ETH balance (integer, may be slightly inaccurate on huge numbers),
+            rawBalance: # balance in wei, as a string,
+            totalIn:    # total incoming ETH value (showETHTotals parameter should be set to get this value),
+            totalOut:   # total outgoing ETH value (showETHTotals parameter should be set to get this value)
         },
-        contractInfo: {  # exists if specified address is a contract
+        contractInfo: {  # exists if the address is a contract
            creatorAddress:  # contract creator address,
            transactionHash: # contract creation transaction hash,
            timestamp:       # contract creation timestamp
@@ -191,15 +199,15 @@ Additional params
         tokenInfo:  # exists if the specified address is a token contract address (same format as token info),
         tokens: [   # exists if the specified address has any token balances
             {
-                tokenInfo: # token data (same format as token info),
-                balance:    # token balance (integer, maybe slightly inaccurate on huge numbers)
-                rawBalance: # raw token balance (as is in the blockchain, integer in string format)
-                totalIn:   # total incoming token value
-                totalOut:  # total outgoing token value
+                tokenInfo:  # token data (same format as token info),
+                balance:    # token balance (integer, may be slightly inaccurate on huge numbers),
+                rawBalance: # exact token balance, as a string,
+                totalIn:    # total incoming token value,
+                totalOut:   # total outgoing token value
             },
             ...
         ],
-        countTxs:    # Total count of incoming and outgoing transactions (including creation one),
+        countTxs:    # total number of incoming and outgoing transactions (including contract creation)
     }
 
 **Examples**
@@ -212,6 +220,8 @@ Request:
 
 ### Get transaction info
 
+Returns information about a transaction.
+
 **Request**
 
     /getTxInfo/{transaction hash}
@@ -220,26 +230,26 @@ Request:
 
     {
         hash:          # transaction hash,
-        timestamp:     # transaction block time,
+        timestamp:     # transaction block creation time,
         blockNumber:   # transaction block number,
         confirmations: # number of confirmations,
-        success:       # true if there were no errors during tx execution
+        success:       # true if there were no errors during transaction execution,
         from:          # source address,
         to:            # destination address,
-        value:         # ETH send value,
+        value:         # transaction value in **ETH**,
         input:         # transaction input data (hex),
         gasLimit:      # gas limit set to this transaction,
         gasUsed:       # gas used for this transaction,
-        creates:       # address of created contract (if available),
+        creates:       # address of created contract, if available,
         logs: [        # event logs
             {
-                address: # log record address
-                topics:  # log record topics
+                address: # log record address,
+                topics:  # log record topics,
                 data:    # log record data
             },
             ...
         ],
-        operations: [  # token operations list for this transaction
+        operations: [  # list of token operations for this transaction
             {
                 # Same format as /getTokenHistory
             },
@@ -256,28 +266,30 @@ Request:
 
 ### Get last token operations
 
+Returns a list of the last operations on a token.
+
 **Request**
 
-    /getTokenHistory/[address]
+    /getTokenHistory/{address}
 
 Additional params
 
-    type:      show operations of specified type only ( default = transfer)
-    limit:     maximum number of operations [1 - 1000, default = 10]
-    timestamp: starting offset for operations [optional, unix timestamp]
+    type: [**transfer**|mint|burn]         # Show operations only of specified type.
+    limit: {int}                           # Maximum number of operations to show. Can not be more than 1000, the default is 10.
+    timestamp: {Unix timestamp}            # Starting offset for listing operations.
 
 **Response**
 
     {
         operations: [
             {
-                timestamp:       # operation timestamp
-                transactionHash: # transaction hash
+                timestamp:       # operation timestamp,
+                transactionHash: # transaction hash,
                 tokenInfo:       # token data (same format as token info),
-                type:            # operation type (transfer, approve, issuance, mint, burn, etc),
-                address:         # operation target address (if one),
-                from:            # source address (if two addresses involved),
-                to:              # destination address (if two addresses involved),
+                type:            # operation type (transfer, mint, or burn),
+                address:         # operation target address, if available,
+                from:            # source address, if two addresses were involved,
+                to:              # destination address, if two addresses were involved,
                 value:           # operation value
             },
             ...
@@ -285,7 +297,7 @@ Additional params
     }
 **Examples**
 
-Show last 10 token operations:
+Show last 10 operations across all available tokens:
 
     /getTokenHistory?apiKey=freekey
 
@@ -296,29 +308,35 @@ Show last 5 transfers for token at address 0xff71cb760666ab06aa73f34995b42dd4b85
 
 ### Get last address operations
 
+Returns a list of the last operations involving an address.
+
 **Request**
 
     /getAddressHistory/{address}
+    type: [**transfer**|mint|burn]         # Show operations only of specified type.
+    limit: {int}                           # Maximum number of operations to show. Can not be more than 1000, the default is 10.
+    timestamp: {Unix timestamp}            # Starting offset for listing operations.
 
-Additional params
 
-    token:     show only specified token address operations
-    type:      show operations of specified type only
-    limit:     maximum number of operations [1 - 1000, default = 10]
-    timestamp: starting offset for operations [optional, unix timestamp]
+Additional parameters
+
+    token: {contract address}         # Show operations with only the specified token.
+    type: [**transfer**|mint|burn]        # Show operations only of specified type.
+    limit: {int}                      # Maximum number of operations to show. Can not be more than 1000, the default is 10.
+    timestamp: {Unix timestamp}       # Starting offset for listing operations.
 
 **Response**
 
     {
         operations: [
             {
-                timestamp:       # operation timestamp
-                transactionHash: # transaction hash
+                timestamp:       # operation timestamp,
+                transactionHash: # transaction hash,
                 tokenInfo:       # token data (same format as token info),
-                type:            # operation type (transfer, approve, issuance, mint, burn, etc),
-                address:         # operation target address (if one),
-                from:            # source address (if two addresses involved),
-                to:              # destination address (if two addresses involved),
+                type:            # operation type (transfer, mint, burn),
+                address:         # operation target address, if available,
+                from:            # source address, if two addresses were involved,
+                to:              # destination address, if two addresses were involved,
                 value:           # operation value
             },
             ...
@@ -333,7 +351,7 @@ Show last transfers for address 0x1f5006dff7e123d550abc8a4c46792518401fcaf:
 
 ### Get address transactions
 
-Returns list of address transactions.
+Returns list of transactions for a specified address.
 
 **Request**
 
@@ -341,21 +359,21 @@ Returns list of address transactions.
 
 Additional params
 
-    limit:          maximum number of operations [1 - 1000, default = 10]
-    timestamp:      starting offset for operations [optional, unix timestamp]
-    showZeroValues: show transactions with zero ETH value, default = 0
+    limit: {int}                     # Maximum number of operations to show. Can not be more than 1000, default is 10.
+    timestamp: {Unix timestamp}      # Starting offset for listing transactions.
+    showZeroValues: [true|**false**] # Show transactions with zero ETH value.
 
 **Response**
 
     [
         {
             timestamp:       # operation timestamp
-            from:            # source address (if two addresses involved),
-            to:              # destination address (if two addresses involved),
-            hash:            # transaction hash
-            value:           # ETH value (as is, not reduced to a floating point value),
-            input:           # input data
-            success:         # true if transactions were completed, false if failed
+	    from:            # source address, if two addresses were involved,,
+	    to:              # destination address, if two addresses were involved,
+            hash:            # transaction hash,
+            value:           # transaction value in wei, as a string,
+            input:           # input data,
+            success:         # true if the transaction was completed, false otherwise
         },
     ]
 **Examples**
@@ -365,14 +383,16 @@ Additional params
 
 ### Get top
 
+Get the top tokens sorted by one of the available criteria.
+
 **Request**
 
     /getTop
 
-Additional params
+Additional parameters
 
-    criteria: sort tokens by criteria [optional, trade/cap/count, trade - by trade volume, cap - by capitalization, count - by operations, default = trade]
-    limit:    maximum number of tokens [optional, 1 - 50, default = 50]
+    criteria: {criterion} # Sort tokens by `trade` - trade volume, `cap` - capitalization, or `count` - total operations. The default is `trade`.
+    limit: {int}          # Maximum number of entries to show. Can not be more than 50, default is 50.
 
 **Response**
 
@@ -380,7 +400,7 @@ Additional params
         tokens: [
             {
                 # token data (same format as token info),
-                # token data by criteria and period (e.g. volume-7d-current - trade volume by latest 7 days, volume-7d-previous - trade volume by previous 7 days, etc.)
+                # token data by criteria and period,
             },
             ...
         ]
@@ -395,7 +415,7 @@ Shows top 50 tokens by capitalization:
 
 ### Get top tokens
 
-Shows top 50 of the most active tokens for the last 30 days period:
+Shows top 50 most active tokens for the last 30 days:
 
 **Request**
 
@@ -419,14 +439,15 @@ Shows top 50 of the most active tokens for the last 30 days period:
 
 ### Get top token holders
 
+Returns information about addresses holding the most of a token.
+
 **Request**
 
     /getTopTokenHolders/{address}
 
 Additional params
 
-    limit:   maximum number of holders [1 - 1000 , default = 10].
-    *for freekey maximum is 100
+    limit: {int} # Maximum number of holders to show. Can not be more than 1000 for a private key, or 100 for `freekey`, default is 10.
 
 **Response**
 
@@ -450,26 +471,28 @@ Shows top 100 token holders:
 
 ### Get grouped token history
 
+Returns a histogram for operations with a token grouped by date.
+
 **Request**
 
-    /getTokenHistoryGrouped/[address]
+    /getTokenHistoryGrouped/{address}
 
 Additional params
 
-    period:  show operations of specified days number only [optional, 30 days if not set, max. is 90 days]
+    period: {int} # How many days to show. Can not be more than 90, default is 30.
 
 **Response**
 
     {
-        countTxs: [        # grouped token history
+        countTxs: [
             {
                 _id: {
-                    year:  # transaction year
-                    month: # transaction month
+                    year:  # transaction year,
+                    month: # transaction month,
                     day:   # transaction day
                 },
-                ts:        # timestamp of the first transaction in group
-                cnt:       # number of transaction in group
+                ts:        # timestamp of the first transaction in group,
+                cnt:       # number of transactions in group
             },
             ...
         ]
@@ -483,13 +506,15 @@ Show operations for token at address 0xf3db5fa2c66b7af3eb0c0b782510816cbe4813b8:
 
 ### Get grouped token price history
 
+Returns a histogram for token price grouped by date.
+
 **Request**
 
-    /getTokenPriceHistoryGrouped/[address]
+    /getTokenPriceHistoryGrouped/{address}
 
 Additional params
 
-    period:  show price history of specified days number only [optional, 365 days if not set]
+    period: {int} # How many days to show. Default is 365.
 
 **Response**
 
@@ -498,25 +523,25 @@ Additional params
             countTxs: [        # grouped token history
                 {
                     _id: {
-                        year:  # transaction year
-                        month: # transaction month
+                        year:  # transaction year,
+                        month: # transaction month,
                         day:   # transaction day
                     },
-                    ts:        # timestamp of the first transaction in group
-                    cnt:       # number of transaction in group
+                    ts:        # timestamp of the first transaction in group,
+                    cnt:       # number of transactions in group
                 },
                 ...
             ],
             prices: [                 # grouped token price history
                 {
-                    ts:               # timestamp of the token price
-                    date:             # date of the token price in YYYY-MM-DD format
-                    open:             # open token price
-                    close:            # close token price
-                    high:             # hign token price
-                    low:              # low token price
-                    volume:           # volume
-                    volumeConverted:  # volume in USD
+                    ts:               # timestamp of the token price,
+                    date:             # date of the token price in YYYY-MM-DD format,
+                    open:             # open token price,
+                    close:            # close token price,
+                    high:             # hignest token price,
+                    low:              # lowest token price,
+                    volume:           # volume,
+                    volumeConverted:  # volume in USD,
                     average:          # average token price
                 },
                 ...
@@ -532,7 +557,7 @@ Get price history for the token at address 0x48c80f1f4d53d5951e5d5438b54cba84f29
 
 ### Get new tradable tokens
 
-Returns an array containing up to 100 new tradable tokens sorted by the addition timestamp.
+Returns an array containing up to 100 new tradable tokens sorted by creation time.
 
 **Request**
 
@@ -547,29 +572,29 @@ Returns an array containing up to 100 new tradable tokens sorted by the addition
             name:                # token name,
             symbol:              # token symbol,
             decimals:            # number of significant digits,
-            price: {             # token price (false, if not available)
-                rate:            # current rate
-                currency:        # token price currency (USD)
-                diff:            # 24 hours rate difference (in percent)
-                diff7d:          # 7 days rate difference (in percent)
-                diff30d:         # 30 days rate difference (in percent)
-                marketCapUsd:    # market cap (USD)
-                availableSupply: # available supply
-                volume24h:       # 24 hours volume
+            price: {             # token price (false if not available)
+                rate:            # current rate,
+                currency:        # token price currency (USD),
+                diff:            # 24 hours rate difference (in percent),
+                diff7d:          # 7 days rate difference (in percent),
+                diff30d:         # 30 days rate difference (in percent),
+                marketCapUsd:    # market cap (USD),
+                availableSupply: # available supply,
+                volume24h:       # 24 hours volume,
                 ts:              # last rate update timestamp
             },
             owner:               # token owner address,
-            countOps:            # total count of token operations
-            totalIn:             # total amount of incoming tokens
-            totalOut:            # total amount of outgoing tokens
-            transfersCount:      # total number of token operations
-            ethTransfersCount:   # total number of ethereum operations, optional
-            holdersCount:        # total numnber of token holders
-            issuancesCount:      # total count of token issuances
-            image:               # token image url, optional
-            description:         # token description, optional
-            website:             # token website url, optional
-            lastUpdated:         # last update timestamp
+            countOps:            # total count of token operations,
+            totalIn:             # total amount of incoming tokens,
+            totalOut:            # total amount of outgoing tokens,
+            transfersCount:      # total number of token operations,
+            ethTransfersCount:   # [optional] total number of ethereum operations,
+            holdersCount:        # total numnber of token holders,
+            issuancesCount:      # total count of token issuances,
+            image:               # [optional], token image url,
+            description:         # [optional] token description,
+            website:             # [optional] token website url,
+            lastUpdated:         # last update timestamp,
             added:               # timestamp when the token was added
         },
         . . .
@@ -608,7 +633,7 @@ Returns an array containing up to 100 new tradable tokens sorted by the addition
 |102	|Invalid transaction hash format	|400	|
 |104	|Invalid address format	|406	|
 |108	|Invalid timestamp	|406	|
-|111	|Field `address` is required	|400	|
+|111	|Address is required	|400	|
 |150	|Address is not a token contract	|400	|
 |404	|Transaction not found	|404	|
 |	|	|	|
