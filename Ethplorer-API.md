@@ -267,7 +267,8 @@ Request:
 
 ### Get address operations
 
-Returns a list of the last operations involving an address.
+Returns a list of token operations where this address is involved as a sender or receiver.
+
 
 **Request**
 
@@ -310,7 +311,9 @@ Show last transfers for address 0x1f5006dff7e123d550abc8a4c46792518401fcaf:
 
 ### Get address transactions
 
-Returns list of transactions for a specified address.
+
+Returns a list of transactions where this address is involved as a sender or receiver.
+
 
 **Request**
 
