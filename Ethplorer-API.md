@@ -50,9 +50,9 @@ An API token must be provided in the `apiKey` URL parameter for all methods.
 * [getTokenInfo](#get-token-info)
 * [getAddressInfo](#get-address-info)
 * [getTxInfo](#get-transaction-info)
-* [getTokenHistory](#get-last-token-operations)
 * [getAddressHistory](#get-last-address-operations)
 * [getAddressTransactions](#get-address-transactions)
+* [getTokenHistory](#get-last-token-operations)
 * [getTop](#get-top)
 * [getTopTokens](#get-top-tokens)
 * [getTopTokenHolders](#get-top-token-holders)
@@ -264,49 +264,8 @@ Request:
     /getTxInfo/0x6aa670c983425eba23314459c48ae89b3b8d0e1089397c56400ce2da5ece9d26?apiKey=freekey
 ***
 
-### Get last token operations
 
-Returns a list of the last operations on a token.
-
-**Request**
-
-    /getTokenHistory/{address}
-
-Additional params
-
-    type: [**transfer**|mint|burn]         # Show operations only of specified type.
-    limit: {int}                           # Maximum number of operations to show. Can not be more than 1000, the default is 10.
-    timestamp: {Unix timestamp}            # Starting offset for listing operations.
-
-**Response**
-
-    {
-        operations: [
-            {
-                timestamp:       # operation timestamp,
-                transactionHash: # transaction hash,
-                tokenInfo:       # token data (same format as token info),
-                type:            # operation type (transfer, mint, or burn),
-                address:         # operation target address, if available,
-                from:            # source address, if two addresses were involved,
-                to:              # destination address, if two addresses were involved,
-                value:           # operation value
-            },
-            ...
-        ]
-    }
-**Examples**
-
-Show last 10 operations across all available tokens:
-
-    /getTokenHistory?apiKey=freekey
-
-Show last 5 transfers for token at address 0xff71cb760666ab06aa73f34995b42dd4b85ea07b:
-
-    /getTokenHistory/0xff71cb760666ab06aa73f34995b42dd4b85ea07b?apiKey=freekey&type=transfer&limit=5
-***
-
-### Get last address operations
+### Get address operations
 
 Returns a list of the last operations involving an address.
 
@@ -379,6 +338,48 @@ Additional params
 **Examples**
 
     /getAddressTransactions/0xb297cacf0f91c86dd9d2fb47c6d12783121ab780?apiKey=freekey
+***
+
+### Get token operations
+
+Returns a list of the last operations on a token.
+
+**Request**
+
+    /getTokenHistory/{address}
+
+Additional params
+
+    type: [**transfer**|mint|burn]         # Show operations only of specified type.
+    limit: {int}                           # Maximum number of operations to show. Can not be more than 1000, the default is 10.
+    timestamp: {Unix timestamp}            # Starting offset for listing operations.
+
+**Response**
+
+    {
+        operations: [
+            {
+                timestamp:       # operation timestamp,
+                transactionHash: # transaction hash,
+                tokenInfo:       # token data (same format as token info),
+                type:            # operation type (transfer, mint, or burn),
+                address:         # operation target address, if available,
+                from:            # source address, if two addresses were involved,
+                to:              # destination address, if two addresses were involved,
+                value:           # operation value
+            },
+            ...
+        ]
+    }
+**Examples**
+
+Show last 10 operations across all available tokens:
+
+    /getTokenHistory?apiKey=freekey
+
+Show last 5 transfers for token at address 0xff71cb760666ab06aa73f34995b42dd4b85ea07b:
+
+    /getTokenHistory/0xff71cb760666ab06aa73f34995b42dd4b85ea07b?apiKey=freekey&type=transfer&limit=5
 ***
 
 ### Get top
