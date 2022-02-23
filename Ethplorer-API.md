@@ -60,7 +60,7 @@ An API token must be provided in the `apiKey` URL parameter for all methods.
 * [getTokenPriceHistoryGrouped](#get-grouped-token-price-history)
 * [getTokensNew](#get-new-tradable-tokens)
 
-## Errors
+### Errors
 
 * [Error response](#error-response)
 * [Error codes](#error-codes)
