@@ -329,12 +329,11 @@ Additional params
 
     [
         {
-            timestamp:       # operation timestamp
-	    from:            # source address, if two addresses were involved,,
-	    to:              # destination address, if two addresses were involved,
+            timestamp:       # operation timestamp,
+            from:            # source address, if two addresses were involved,
+            to:              # destination address, if two addresses were involved,
             hash:            # transaction hash,
             value:           # transaction value in wei, as a string,
-            input:           # input data,
             success:         # true if the transaction was completed, false otherwise
         },
     ]
