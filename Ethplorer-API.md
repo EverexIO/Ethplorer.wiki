@@ -265,7 +265,7 @@ Request:
 ***
 
 
-### Get address operations
+### Get address history
 
 Returns a list of token operations where this address is involved as a sender or receiver.
 
