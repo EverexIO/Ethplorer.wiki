@@ -50,7 +50,7 @@ An API token must be provided in the `apiKey` URL parameter for all methods.
 * [getTokenInfo](#get-token-info)
 * [getAddressInfo](#get-address-info)
 * [getTxInfo](#get-transaction-info)
-* [getAddressHistory](#get-last-address-operations)
+* [getAddressHistory](#get-address-operations)
 * [getAddressTransactions](#get-address-transactions)
 * [getTokenHistory](#get-last-token-operations)
 * [getTop](#get-top)
