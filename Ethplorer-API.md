@@ -1,6 +1,6 @@
 Ethplorer’s API can be used to query information about Ethereum tokens, balances, addresses, history of transactions, contracts, and custom structures. There is no warranty for provided data.
 
-For tracking many addresses at once, consider using the [Bulk API Monitor](https://docs.ethplorer.io/monitor?from=apiDocs).
+Consider using the [Bulk API Monitor](https://docs.ethplorer.io/monitor?from=apiDocs) to track many addresses at once.
 
 >By using Ethplorer code, APIs, or widgets, you hereby agree with the [Terms of Usage and Privacy Policy](https://ethplorer.io/privacy).
 >
@@ -44,7 +44,7 @@ Kovan Testnet | https://kovan-api.ethplorer.io/
 
 ## API Methods
 
-An API token must be provided in the `apiKey` URL parameter for all methods.
+All methods must provide an API token in the `apiKey` URL parameter.
 
 * [getLastBlock](#get-last-block)
 * [getTokenInfo](#get-token-info)
@@ -127,7 +127,7 @@ Returns information about a token defined by its contract address.
         totalOut:            # total amount of outgoing tokens,
         transfersCount:      # total number of token operations,
         ethTransfersCount:   # [optional] total number of ethereum operations,
-        holdersCount:        # total numnber of token holders,
+        holdersCount:        # total number of token holders,
         issuancesCount:      # total count of token issuances,
         image:               # [optional] token image url,
         description:         # [optional] token description,
@@ -178,7 +178,7 @@ Returns information about an address.
 
 Additional parameters:
 
-    token: {contract address}   # The response includes balances for all tokens in posession by the address, if any. To provide entries only for some token or tokens, specify them in the request URL.
+    token: {contract address}   # The response includes balances for all tokens in possession by the address, if any. To provide entries only for some tokens, specify them in the request URL.
     showETHTotals: [true|false] # To add the total values of incoming and outgoing transactions for each token, set `showETHTotals` to `true`. Values are provided in **ETH**.
 
 **Response**
@@ -265,7 +265,7 @@ Request:
 ***
 
 
-### Get address history
+### Get an address history
 
 Returns a list of token operations where this address is involved as a sender or receiver.
 
@@ -274,7 +274,7 @@ Returns a list of token operations where this address is involved as a sender or
 
     /getAddressHistory/{address}
     type: [**transfer**|mint|burn]         # Show operations only of specified type.
-    limit: {int}                           # Maximum number of operations to show. Can not be more than 1000, the default is 10.
+    limit: {int}                           # Maximum number of operations to show. It cannot be more than 1000. The default is 10.
     timestamp: {Unix timestamp}            # Starting offset for listing operations.
 
 
@@ -282,7 +282,7 @@ Additional parameters
 
     token: {contract address}         # Show operations with only the specified token.
     type: [**transfer**|mint|burn]        # Show operations only of specified type.
-    limit: {int}                      # Maximum number of operations to show. Can not be more than 1000, the default is 10.
+    limit: {int}                      # Maximum number of operations to show. It cannot be more than 1000. The default is 10.
     timestamp: {Unix timestamp}       # Starting offset for listing operations.
 
 **Response**
@@ -312,7 +312,7 @@ Show last transfers for address 0x1f5006dff7e123d550abc8a4c46792518401fcaf:
 ### Get address transactions
 
 
-Returns a list of transactions where this address is involved as a sender or receiver.
+Returns a list of transactions involving this address as a sender or receiver.
 
 
 **Request**
@@ -321,7 +321,7 @@ Returns a list of transactions where this address is involved as a sender or rec
 
 Additional params
 
-    limit: {int}                     # Maximum number of operations to show. Can not be more than 1000, default is 10.
+    limit: {int}                     # Maximum number of operations to show. It cannot be more than 1000, the default is 10.
     timestamp: {Unix timestamp}      # Starting offset for listing transactions.
     showZeroValues: [true|**false**] # Show transactions with zero ETH value.
 
@@ -353,7 +353,7 @@ Returns a list of the last operations on a token.
 Additional params
 
     type: [**transfer**|mint|burn]         # Show operations only of specified type.
-    limit: {int}                           # Maximum number of operations to show. Can not be more than 1000, the default is 10.
+    limit: {int}                           # Maximum number of operations to show. It cannot be more than 1000. The default is 10.
     timestamp: {Unix timestamp}            # Starting offset for listing operations.
 
 **Response**
@@ -375,7 +375,7 @@ Additional params
     }
 **Examples**
 
-Show last 10 operations across all available tokens:
+Show the last 10 operations across all available tokens:
 
     /getTokenHistory?apiKey=freekey
 
@@ -395,7 +395,7 @@ Get the top tokens sorted by one of the available criteria.
 Additional parameters
 
     criteria: {criterion} # Sort tokens by `trade` - trade volume, `cap` - capitalization, or `count` - total operations. The default is `trade`.
-    limit: {int}          # Maximum number of entries to show. Can not be more than 50, default is 50.
+    limit: {int}          # Maximum number of entries to show. It cannot be more than 50. The default is 50.
 
 **Response**
 
@@ -418,7 +418,7 @@ Shows top 50 tokens by capitalization:
 
 ### Get top tokens
 
-Shows top 50 most active tokens for the last 30 days:
+Shows the top 50 most active tokens for the last 30 days:
 
 **Request**
 
@@ -450,7 +450,7 @@ Returns information about addresses holding the most of a token.
 
 Additional params
 
-    limit: {int} # Maximum number of holders to show. Can not be more than 1000 for a private key, or 100 for `freekey`, default is 10.
+    limit: {int} # Maximum number of holders to show. It cannot be more than 1000 for a private key or 100 for `freekey`, default is 10.
 
 **Response**
 
@@ -482,7 +482,7 @@ Returns a histogram for operations with a token grouped by date.
 
 Additional params
 
-    period: {int} # How many days to show. Can not be more than 90, default is 30.
+    period: {int} # How many days to show. It cannot be more than 90. The default is 30.
 
 **Response**
 
@@ -494,8 +494,8 @@ Additional params
                     month: # transaction month,
                     day:   # transaction day
                 },
-                ts:        # timestamp of the first transaction in group,
-                cnt:       # number of transactions in group
+                ts:        # timestamp of the first transaction in the group,
+                cnt:       # number of transactions in the group
             },
             ...
         ]
@@ -517,7 +517,7 @@ Returns a histogram for token price grouped by date.
 
 Additional params
 
-    period: {int} # How many days to show. Default is 365.
+    period: {int} # How many days to show. The default is 365.
 
 **Response**
 
@@ -530,8 +530,8 @@ Additional params
                         month: # transaction month,
                         day:   # transaction day
                     },
-                    ts:        # timestamp of the first transaction in group,
-                    cnt:       # number of transactions in group
+                    ts:        # timestamp of the first transaction in the group,
+                    cnt:       # number of transactions in the group
                 },
                 ...
             ],
@@ -592,7 +592,7 @@ Returns an array containing up to 100 new tradable tokens sorted by creation tim
             totalOut:            # total amount of outgoing tokens,
             transfersCount:      # total number of token operations,
             ethTransfersCount:   # [optional] total number of ethereum operations,
-            holdersCount:        # total numnber of token holders,
+            holdersCount:        # total number of token holders,
             issuancesCount:      # total count of token issuances,
             image:               # [optional], token image url,
             description:         # [optional] token description,
