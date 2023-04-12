@@ -236,7 +236,7 @@ Returns information about a transaction.
         success:       # true if there were no errors during transaction execution,
         from:          # source address,
         to:            # destination address,
-        value:         # transaction value in **ETH**,
+        value:         # transaction value in ETH,
         input:         # transaction input data (hex),
         gasLimit:      # gas limit set to this transaction,
         gasUsed:       # gas used for this transaction,
@@ -371,7 +371,7 @@ Additional params
 	        from:            # source address, if two addresses were involved,,
 	        to:              # destination address, if two addresses were involved,
             hash:            # transaction hash,
-            value:           # transaction value in wei, as a string,
+            value:           # transaction value in ETH,
             input:           # input data,
             success:         # true if the transaction was completed, false otherwise
         },
