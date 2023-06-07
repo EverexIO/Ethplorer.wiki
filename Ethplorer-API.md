@@ -174,7 +174,7 @@ Returns information about an address.
 
 **Request**
 
-    /getAddressInfo/{address}?token={contract address}&showETHTotals=false
+    /getAddressInfo/{address}?token={contract address}&showETHTotals=false&showTXsCount=false
 
 Additional parameters:
 
