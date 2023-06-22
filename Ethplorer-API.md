@@ -174,12 +174,13 @@ Returns information about an address.
 
 **Request**
 
-    /getAddressInfo/{address}?token={contract address}&showETHTotals=false&showTXsCount=false
+    /getAddressInfo/{address}?token={contract address}&showETHTotals=false&showTxsCount=false
 
 Additional parameters:
 
     token: {contract address}   # The response includes balances for all tokens in posession by the address, if any. To provide entries only for some token or tokens, specify them in the request URL.
     showETHTotals: [true|false] # To add the total values of incoming and outgoing transactions for each token, set `showETHTotals` to `true`. Values are provided in **ETH**.
+    showTxsCount: [true|false] # To add the total number of incoming and outgoing transactions for address, set `showTxsCount` to `true`.
 
 **Response**
 
