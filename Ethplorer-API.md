@@ -186,7 +186,7 @@ Additional parameters:
 
     {
         address: # address,
-        ETH: {   # ETH specific information,
+        ETH: {   # [optional] ETH specific information,
             balance:    # ETH balance (integer, may be slightly inaccurate on huge numbers),
             rawBalance: # balance in wei, as a string,
             totalIn:    # total incoming ETH value (showETHTotals parameter should be set to get this value),
@@ -208,7 +208,7 @@ Additional parameters:
             },
             ...
         ],
-        countTxs:    # total number of incoming and outgoing transactions (including contract creation)
+        countTxs:    # [optional] total number of incoming and outgoing transactions (including contract creation)
     }
 
 **Examples**
