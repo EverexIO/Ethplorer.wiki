@@ -56,8 +56,6 @@ An API token must be provided in the `apiKey` URL parameter for all methods.
 * [getTop](#get-top)
 * [getTopTokens](#get-top-tokens)
 * [getTopTokenHolders](#get-top-token-holders)
-* [getTokenHistoryGrouped](#get-grouped-token-history)
-* [getTokenPriceHistoryGrouped](#get-grouped-token-price-history)
 * [getTokensNew](#get-new-tradable-tokens)
 
 ## Errors
@@ -468,92 +466,6 @@ Additional params
 Shows top 100 token holders:
 
     /getTopTokenHolders/0xf3Db5Fa2C66B7aF3Eb0C0b782510816cbe4813b8?apiKey=freekey&limit=100
-***
-
-### Get grouped token history
-
-Returns a histogram for operations with a token grouped by date.
-
-**Request**
-
-    /getTokenHistoryGrouped/{address}
-
-Additional params
-
-    period: {int} # How many days to show. Can not be more than 90, default is 30.
-
-**Response**
-
-    {
-        countTxs: [
-            {
-                _id: {
-                    year:  # transaction year,
-                    month: # transaction month,
-                    day:   # transaction day
-                },
-                ts:        # timestamp of the first transaction in group,
-                cnt:       # number of transactions in group
-            },
-            ...
-        ]
-    }
-**Examples**
-
-Show operations for token at address 0xf3db5fa2c66b7af3eb0c0b782510816cbe4813b8:
-
-    /getTokenHistoryGrouped/0xf3db5fa2c66b7af3eb0c0b782510816cbe4813b8?apiKey=freekey
-***
-
-### Get grouped token price history
-
-Returns a histogram for token price grouped by date.
-
-**Request**
-
-    /getTokenPriceHistoryGrouped/{address}
-
-Additional params
-
-    period: {int} # How many days to show. Default is 365.
-
-**Response**
-
-    {   history
-        {
-            countTxs: [        # grouped token history
-                {
-                    _id: {
-                        year:  # transaction year,
-                        month: # transaction month,
-                        day:   # transaction day
-                    },
-                    ts:        # timestamp of the first transaction in group,
-                    cnt:       # number of transactions in group
-                },
-                ...
-            ],
-            prices: [                 # grouped token price history
-                {
-                    ts:               # timestamp of the token price,
-                    date:             # date of the token price in YYYY-MM-DD format,
-                    open:             # open token price,
-                    close:            # close token price,
-                    high:             # hignest token price,
-                    low:              # lowest token price,
-                    volume:           # volume,
-                    volumeConverted:  # volume in USD,
-                    average:          # average token price
-                },
-                ...
-            ]
-        }
-    }
-**Examples**
-
-Get price history for the token at address 0x48c80f1f4d53d5951e5d5438b54cba84f29f32a5:
-
-    /getTokenPriceHistoryGrouped/0x48c80f1f4d53d5951e5d5438b54cba84f29f32a5?apiKey=freekey
 ***
 
 ### Get new tradable tokens
