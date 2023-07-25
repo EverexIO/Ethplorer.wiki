@@ -1,4 +1,8 @@
-Ethplorer’s API can be used to query information about Ethereum tokens, balances, addresses, history of transactions, contracts, and custom structures. There is no warranty for provided data.
+Ethplorer’s API can be used to query information about Ethereum tokens, balances, addresses, history of transactions, contracts, and custom structures. 
+
+The same API is available for [Binplorer](https://binplorer.com) (Binance Smart Chain explorer).
+
+There is no warranty for provided data.
 
 For tracking many addresses at once, consider using the [Bulk API Monitor](https://docs.ethplorer.io/monitor?from=apiDocs).
 
@@ -36,11 +40,11 @@ See personal API key usage limits below:
 
 ## Servers
 
-Ethplorer exposes the same endpoints for Ethereum Mainnet and the [Kovan Testnet](https://kovan-testnet.github.io/website/) at different base addresses:
+Ethplorer exposes the same endpoints and API Keys for [Ethereum Mainnet](https://ethplorer.io) and the [Binance Smart Chain explorer](https://binplorer.com) at different base addresses:
 Network | Address
 --------|--------
 Ethereum Mainnet | https://api.ethplorer.io/
-Kovan Testnet | https://kovan-api.ethplorer.io/
+Binance Smart Chain | https://api.binplorer.com/
 
 ## API Methods
 
