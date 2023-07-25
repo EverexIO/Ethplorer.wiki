@@ -1,3 +1,7 @@
+## v1.20 Jun 22, 2023
+
+* **https://api.binplorer.com**: Binance Smart Chain API is now available.
+
 ## v1.10 Jun 22, 2023
 
 * **[getAddressInfo](https://github.com/EverexIO/Ethplorer/wiki/Ethplorer-API#get-address-info)**: added parameter `showTxsCount: [=false|true]` # set to true to get `countTxs` in response. 
