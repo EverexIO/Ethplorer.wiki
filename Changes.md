@@ -1,4 +1,4 @@
-## v1.20 Jun 22, 2023
+## v1.20 Jul 25, 2023
 
 * **https://api.binplorer.com**: Binance Smart Chain API is now available.
 
