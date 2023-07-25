@@ -1,11 +1,11 @@
 Ethplorer’s API can be used to query information about Ethereum tokens, balances, addresses, history of transactions, contracts, and custom structures. 
 
 The same API is available for [Binplorer](https://binplorer.com) (Binance Smart Chain explorer).
-
-There is no warranty for provided data.
+>For the Binplorer API, consider ETH as BNB (in endpoints and responses)
 
 For tracking many addresses at once, consider using the [Bulk API Monitor](https://docs.ethplorer.io/monitor?from=apiDocs).
 
+>There is no warranty for provided data.
 >By using Ethplorer code, APIs, or widgets, you hereby agree with the [Terms of Usage and Privacy Policy](https://ethplorer.io/privacy).
 >
 >The API service is offered for free, but you are required to place references to the Ethplorer API on your website. Alternatively, you can use Ethplorer’s direct links to transactions or addresses.
