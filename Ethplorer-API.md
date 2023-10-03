@@ -44,7 +44,7 @@ Ethplorer exposes the same endpoints and API Keys for [Ethereum Mainnet](https:/
 Network | Address
 --------|--------
 Ethereum Mainnet | https://api.ethplorer.io/
-Ethereum Testnet Goerli | https://goerli-api.ethplorer.io
+Ethereum Testnet Goerli | https://goerli-api.ethplorer.io/
 Ethereum Testnet Sepolia |https://sepolia-api.ethplorer.io/
 BNB Chain | https://api.binplorer.com/
 
