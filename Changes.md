@@ -1,6 +1,6 @@
 ## v1.30 Oct 3, 2023
 
-* **https://goerli-api.ethplorer.io/**: Ethereum Testnet Goerli is now available.
+* **https://goerli-api.ethplorer.io**: Ethereum Testnet Goerli is now available.
 
 ## v1.20 Jul 25, 2023
 
