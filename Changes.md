@@ -1,3 +1,7 @@
+## v1.40 Feb 28, 2024
+
+* **https://sepolia-api.blastplorer.info**: Blast L2 Testnet Sepolia is now available.
+
 ## v1.30 Oct 3, 2023
 
 * **https://goerli-api.ethplorer.io**: Ethereum Testnet Goerli is now available.
