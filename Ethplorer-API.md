@@ -40,7 +40,7 @@ See personal API key usage limits below:
 
 ## Servers
 
-Ethplorer exposes the same endpoints and API Keys for [Ethereum Mainnet](https://ethplorer.io) and the [BNB Chain explorer](https://binplorer.com) at different base addresses:
+Ethplorer exposes the same endpoints and API Keys for all explorers [Ethereum Mainnet](https://ethplorer.io), [BNB Chain explorer](https://binplorer.com), [Blast explorer](https://blastplorer.info) and testnets at different base addresses:
 Network | Address
 --------|--------
 Ethereum Mainnet | https://api.ethplorer.io/
