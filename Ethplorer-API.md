@@ -183,7 +183,7 @@ Returns information about an address.
 
 **Request**
 
-    /getAddressInfo/{address}?token={contract address}&showETHTotals=false&showTxsCount=false
+    /getAddressInfo/{address}?token={contract address}
 
 Additional parameters:
 
