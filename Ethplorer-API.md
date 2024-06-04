@@ -483,6 +483,8 @@ Shows top 100 token holders:
 
 Returns an array containing up to 100 new tradable tokens sorted by creation time.
 
+> Available for Ethereum Mainnet only
+
 **Request**
 
     /getTokensNew
