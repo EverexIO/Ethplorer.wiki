@@ -464,9 +464,10 @@ Additional params
     {
         holders: [
             {
-                address:   # address of the holder,
-                balance:   # token balance,
-                share:     # share of the holder in percent
+                address:    # address of the holder,
+                rawBalance: # exact token balance, as a string,
+                balance:    # token balance as float,
+                share:      # share of the holder in percent
             },
             ...
         ]
