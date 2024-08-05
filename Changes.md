@@ -1,3 +1,7 @@
+## v1.44 Aug 5, 2024
+
+* added the rawbalance field for getTopTokenHolders
+
 ## Mar 15, 2024
 
 * The Goerli network has become deprecated. The [Goerli Explorer](https://goerli.ethplorer.io) is set to read-only mode.
