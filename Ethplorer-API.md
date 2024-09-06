@@ -40,13 +40,14 @@ See personal API key usage limits below:
 
 ## Servers
 
-Ethplorer exposes the same endpoints and API Keys for all explorers [Ethereum Mainnet](https://ethplorer.io), [BNB Chain explorer](https://binplorer.com), [Blast explorer](https://blastplorer.info) and testnets at different base addresses:
+Ethplorer exposes the same endpoints and API Keys for all explorers [Ethereum Mainnet](https://ethplorer.io), [BNB Chain explorer](https://binplorer.com), [Blast explorer](https://blastplorer.info), [Linea explorer](https://lineaplorer.build) and testnets at different base addresses:
 Network | Address
 --------|--------
 Ethereum Mainnet | https://api.ethplorer.io/
 Ethereum Testnet Sepolia |https://sepolia-api.ethplorer.io/
 Ethereum Testnet Holesky |https://holesky-api.ethplorer.io/
 BNB Chain | https://api.binplorer.com/
+Linea chain Mainnet | https://api.lineaplorer.build/
 Blast L2 Mainnet | https://api.blastplorer.info/
 Blast L2 Testnet Sepolia | https://sepolia-api.blastplorer.info/
 Deprecated networks:
