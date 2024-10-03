@@ -1,3 +1,7 @@
+## v1.60 Oct 3, 2024
+
+* **https://api.lineaplorer.build**: Linea L2 Mainnet is now available.
+
 ## v1.44 Aug 5, 2024
 
 * added the rawbalance field for getTopTokenHolders
