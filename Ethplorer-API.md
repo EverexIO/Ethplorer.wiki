@@ -1,7 +1,6 @@
 Ethplorer’s API can be used to query information about Ethereum tokens, balances, addresses, history of transactions, contracts, and custom structures. 
 
-The same API is available for [Binplorer](https://binplorer.com) (BNB Chain explorer).
->For the Binplorer API, consider ETH as BNB (in endpoints and responses)
+The same API is available for the [list of supported chains.](#supported-chains)
 
 For tracking many addresses at once, consider using the [Bulk API Monitor](https://docs.ethplorer.io/monitor?from=apiDocs).
 
@@ -38,9 +37,12 @@ See personal API key usage limits below:
 
 # API Index
 
-## Servers
+## Supported chains
 
-Ethplorer exposes the same endpoints and API Keys for all explorers [Ethereum Mainnet](https://ethplorer.io), [BNB Chain explorer](https://binplorer.com), [Blast explorer](https://blastplorer.info), [Linea explorer](https://lineaplorer.build) and testnets at different base addresses:
+Ethplorer exposes the same endpoints and API Keys for all explorers [Ethereum Mainnet](https://ethplorer.io), [BNB Chain explorer](https://binplorer.com), [Blast explorer](https://blastplorer.info), [Linea explorer](https://lineaplorer.build) and testnets at different base addresses.
+>For the blockchains other than Ethereum, consider ETH as it's own gas token in endpoints and responses. (BNB for BNB Chain, etc)
+
+
 Network | Address
 --------|--------
 Ethereum Mainnet | https://api.ethplorer.io/
@@ -52,6 +54,7 @@ Blast L2 Mainnet | https://api.blastplorer.info/
 Blast L2 Testnet Sepolia | https://sepolia-api.blastplorer.info/
 Deprecated networks:
 ~~Ethereum Testnet Goerli~~ | ~https://goerli-api.ethplorer.io/~
+
 
 ## API Methods
 
