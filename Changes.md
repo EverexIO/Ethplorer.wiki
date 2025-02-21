@@ -10,10 +10,6 @@
 
 * The Goerli network has become deprecated. The [Goerli Explorer](https://goerli.ethplorer.io) is set to read-only mode.
 
-## v1.42 Mar 1, 2024
-
-* **https://api.blastplorer.info**: Blast L2 Mainnet is now available.
-
 ## v1.40 Feb 28, 2024
 
 * **https://sepolia-api.blastplorer.info**: Blast L2 Testnet Sepolia is now available.
