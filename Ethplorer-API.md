@@ -5,9 +5,9 @@ The same API is available for the [list of supported chains.](#supported-chains)
 For tracking many addresses at once, consider using the [Bulk API Monitor](https://docs.ethplorer.io/monitor?from=apiDocs).
 
 >There is no warranty for provided data.
->By using Ethplorer code, APIs, or widgets, you hereby agree with the [Terms of Usage and Privacy Policy](https://ethplorer.io/privacy).
+>By using Ethplorer code, APIs, or widgets, you hereby agree with the [Terms of Usage and Privacy Policy](https://binplorer.com/privacy).
 >
->The API service is offered for free, but you are required to place references to the Ethplorer API on your website. Alternatively, you can use Ethplorer’s direct links to transactions or addresses.
+>The API service is free, but you are required to place references to the Ethplorer API on your website. Alternatively, you can use Ethplorer’s direct links to transactions or addresses.
 
 
 
