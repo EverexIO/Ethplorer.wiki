@@ -132,7 +132,6 @@ Returns information about a token defined by its contract address.
             volume24h:       # 24 hours volume,
             ts:              # last rate update timestamp,
         },
-        publicTags: []       # [optional] one or more tags from https://ethplorer.io/tag/,
         owner:               # token owner address,
         countOps:            # total count of token operations,
         txsCount:            # total number of transactions with token address,
