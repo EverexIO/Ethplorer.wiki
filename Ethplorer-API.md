@@ -199,6 +199,17 @@ Additional parameters:
     {
         address: # address,
         ETH: {   # [optional] ETH specific information,
+            price: { # ETH current price information
+                rate:     # current rate,
+                currency: # token price currency (USD),
+                diff:     # 24 hours rate difference (in percent),
+                diff7d:   # 7 days rate difference (in percent),
+                diff30d:  # 30 days rate difference (in percent),
+                marketCapUsd:    # market cap (USD),
+                availableSupply: # available supply,
+                volume24h:       # 24 hours volume,
+                ts:              # last rate update timestamp
+            },
             balance:    # ETH balance (integer, may be slightly inaccurate on huge numbers),
             rawBalance: # balance in wei, as a string,
             totalIn:    # total incoming ETH value (showETHTotals parameter should be set to get this value),
@@ -210,7 +221,7 @@ Additional parameters:
            timestamp:       # contract creation timestamp
         },
         tokenInfo:  # exists if the specified address is a token contract address (same format as token info),
-        tokens: [   # exists if the specified address has any token balances
+        tokens: [   # [optional] list of tokens in possession by the address
             {
                 tokenInfo:  # token data (same format as token info),
                 balance:    # token balance (integer, may be slightly inaccurate on huge numbers),
@@ -250,6 +261,7 @@ Returns information about a transaction.
         from:          # source address,
         to:            # destination address,
         value:         # transaction value in ETH,
+        rawValue:      # transaction value in wei, as a string,
         input:         # transaction input data (hex),
         gasLimit:      # gas limit set to this transaction,
         gasUsed:       # gas used for this transaction,
@@ -385,6 +397,9 @@ Additional params
 	        to:              # destination address, if two addresses were involved,
             hash:            # transaction hash,
             value:           # transaction value in ETH,
+            rawValue:        # transaction value in wei, as a string,
+            usdPrice:        # ETH price in USD at the moment of transaction, precise to 4 decimal places
+            usdValue:        # transaction value in USD, precise to 4 decimal places,
             input:           # input data,
             success:         # true if the transaction was completed, false otherwise
         },
@@ -564,6 +579,7 @@ Returns an array containing up to 100 new tradable tokens sorted by creation tim
 |102	|Invalid transaction hash format	|400	|
 |104	|Invalid address format	|406	|
 |108	|Invalid timestamp	|406	|
+|109	|Invalid limit	|406	|
 |111	|Address is required	|400	|
 |150	|Address is not a token contract	|400	|
 |404	|Transaction not found	|404	|
