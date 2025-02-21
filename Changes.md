@@ -1,3 +1,8 @@
+## v1.62 Feb 21, 2025
+
+* added the ``rawValue`` for ``getTxInfo``
+* added the ``rawValue``, ``usdPrice``, ``usdValue`` for ``getAddressTransactions``
+
 ## v1.60 Oct 3, 2024
 
 * **https://api.lineaplorer.build**: Linea L2 Mainnet is now available.
