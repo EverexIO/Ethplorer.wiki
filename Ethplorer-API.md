@@ -51,7 +51,6 @@ Ethereum Testnet Holesky |https://holesky-api.ethplorer.io/
 **BNB Chain** | https://api.binplorer.com/
 **Linea chain Mainnet** | https://api.lineaplorer.build/
 **Blast L2 Mainnet** | https://api.blastplorer.info/
-Blast L2 Testnet Sepolia | https://sepolia-api.blastplorer.info/
 Deprecated networks:
 ~~Ethereum Testnet Goerli~~ | ~https://goerli-api.ethplorer.io/~
 
