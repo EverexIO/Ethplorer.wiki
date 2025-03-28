@@ -48,6 +48,7 @@ Network | Address
 **Ethereum Mainnet** | https://api.ethplorer.io/
 Ethereum Testnet Sepolia |https://sepolia-api.ethplorer.io/
 Ethereum Testnet Holesky |https://holesky-api.ethplorer.io/
+Ethereum Testnet Hoodi |https://hoodi-api.ethplorer.io/
 **BNB Chain** | https://api.binplorer.com/
 **Linea chain Mainnet** | https://api.lineaplorer.build/
 **Blast L2 Mainnet** | https://api.blastplorer.info/
