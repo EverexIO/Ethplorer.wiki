@@ -1,3 +1,7 @@
+## Mar 28, 2025
+
+* **https://hoodi-api.ethplorer.io**: Ethereum Testnet Hoodi is now available.
+
 ## v1.62 Feb 21, 2025
 
 * added the ``rawValue`` for ``getTxInfo``
