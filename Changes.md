@@ -1,3 +1,8 @@
+## v1.64 May 28, 2025
+
+* added the ``functionName`` for ``getTxInfo``
+* Fixed an issue with ``getTxInfo`` where the following fields were not returned in the request: ``nonce``, ``gasPrice``, ``methodId``.
+
 ## Mar 28, 2025
 
 * **https://hoodi-api.ethplorer.io**: Ethereum Testnet Hoodi is now available.
