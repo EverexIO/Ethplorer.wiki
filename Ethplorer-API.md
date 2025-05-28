@@ -253,18 +253,24 @@ Returns information about a transaction.
 ***Response***
 
     {
-        hash:          # transaction hash,
-        timestamp:     # transaction block creation time,
-        blockNumber:   # transaction block number,
-        confirmations: # number of confirmations,
-        success:       # true if there were no errors during transaction execution,
-        from:          # source address,
-        to:            # destination address,
-        value:         # transaction value in ETH,
-        rawValue:      # transaction value in wei, as a string,
-        input:         # transaction input data (hex),
-        gasLimit:      # gas limit set to this transaction,
-        gasUsed:       # gas used for this transaction,
+        hash:               # transaction hash,
+        timestamp:          # transaction block creation time,
+        blockNumber:        # transaction block number,
+        confirmations:      # number of confirmations,
+        success:            # true if there were no errors during transaction execution,
+        transactionIndex:   # index of the transaction within the block (zero-based)
+        nonce:              # transaction nonce, number of previous transactions sent from the sender address
+        from:               # sender's address
+        to:                 # recipient's address, or null if contract creation
+        value:              # transaction value in the native network token (ETH, BNB, etc.)
+        rawValue:           # transaction value in the smallest unit of the native token (wei, gwei, etc.), as a string
+        input:              # transaction input data (hex-encoded), usually contract call data
+        gasLimit:           # maximum gas provided for this transaction
+        gasPrice:           # gas price set for this transaction (in the smallest unit of the native token per gas)
+        gasUsed:            # actual gas used by this transaction
+        methodId:           # 4-byte function selector (first 4 bytes of Keccak-256 hash of function signature)
+        functionName:       # human-readable function signature, if decodable (exactly as declared in the contract source code, e.g.         
+                              "transfer(address,uint256)")
         creates:       # address of created contract, if available,
         logs: [        # event logs
             {
