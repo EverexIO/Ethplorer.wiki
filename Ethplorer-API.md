@@ -548,8 +548,6 @@ Returns an array containing up to 100 new tradable tokens sorted by creation tim
             ethTransfersCount:   # [optional] total number of ethereum operations,
             holdersCount:        # total numnber of token holders,
             issuancesCount:      # total count of token issuances,
-            image:               # [optional], token image url,
-            description:         # [optional] token description,
             website:             # [optional] token website url,
             lastUpdated:         # last update timestamp,
             added:               # timestamp when the token was added
