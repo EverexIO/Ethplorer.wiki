@@ -133,7 +133,7 @@ Returns information about a token defined by its contract address.
             ts:              # last rate update timestamp,
         },
         owner:               # token owner address,
-        contractInfo: {      # token contract data
+        contractInfo: {      # token's contract data
            creatorAddress:   # contract creator address,
            creationTransactionHash: # contract creation transaction hash,
            creationTimestamp:       # contract creation timestamp
