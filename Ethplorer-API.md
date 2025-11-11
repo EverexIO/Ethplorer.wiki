@@ -145,7 +145,6 @@ Returns information about a token defined by its contract address.
         transfersCount:      # total number of token operations,
         ethTransfersCount:   # [optional] total number of ethereum operations,
         holdersCount:        # total numnber of token holders,
-        issuancesCount:      # total count of token issuances,
         image:               # [optional] token image url,
         website:             # [optional] token website url,
         lastUpdated:         # last updated timestamp,
@@ -180,7 +179,6 @@ Response:
         countOps:            102917,
         transfersCount:	     102917,
         holdersCount:        6625,
-        issuancesCount:      0,
         lastUpdated:         1582883592
     }
 ***
@@ -544,8 +542,8 @@ Returns an array containing up to 100 new tradable tokens sorted by creation tim
             totalOut:            # total amount of outgoing tokens,
             transfersCount:      # total number of token operations,
             ethTransfersCount:   # [optional] total number of ethereum operations,
+            image:               # [optional] token image url,
             holdersCount:        # total numnber of token holders,
-            issuancesCount:      # total count of token issuances,
             website:             # [optional] token website url,
             lastUpdated:         # last update timestamp,
             added:               # timestamp when the token was added
