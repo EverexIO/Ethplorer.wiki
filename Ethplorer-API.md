@@ -19,7 +19,7 @@ The free API key for development purposes is `freekey`. It is not recommended fo
 
 Please do not overload the servers. See fair usage limits below:
 
-    Requests are limited to 2 per second, 30/min, 200/hour, 1000/24hours, 3000/week.
+    Requests are limited to 2 per second, 20/min, 100/hour, 1000/24hours, 3000/week.
     Max number of transactions/operations in response: 100
     Max allowed timestamp age: 30 days
 
