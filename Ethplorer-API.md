@@ -39,7 +39,7 @@ See personal API key usage limits below:
 
 ## Supported chains
 
-Ethplorer exposes the same endpoints and API Keys for all explorers [Ethereum Mainnet](https://ethplorer.io), [BNB Chain explorer](https://binplorer.com), [Blast explorer](https://blastplorer.info), [Linea explorer](https://lineaplorer.build) and testnets at different base addresses.
+Ethplorer exposes the same endpoints and API Keys for all explorers [Ethereum Mainnet](https://ethplorer.io), [BNB Chain explorer](https://binplorer.com), [World Chain Explorer](https://worldplorer.com), [Linea explorer](https://lineaplorer.build) and testnets at different base addresses.
 >For the blockchains other than Ethereum, consider ETH as it's own gas token in endpoints and responses. (BNB for BNB Chain, etc)
 
 
@@ -50,10 +50,11 @@ Ethereum Testnet Sepolia |https://sepolia-api.ethplorer.io/
 Ethereum Testnet Holesky |https://holesky-api.ethplorer.io/
 Ethereum Testnet Hoodi |https://hoodi-api.ethplorer.io/
 **BNB Chain** | https://api.binplorer.com/
+**World Chain Explorer** | https://api.worldplorer.com/
 **Linea chain Mainnet** | https://api.lineaplorer.build/
-**Blast L2 Mainnet** | https://api.blastplorer.info/
 Deprecated networks:
-~~Ethereum Testnet Goerli~~ | ~https://goerli-api.ethplorer.io/~
+~Ethereum Testnet Goerli~ | ~https://goerli-api.ethplorer.io/~
+~Blast L2 Mainnet~ | ~https://api.blastplorer.info/~
 
 
 ## API Methods
