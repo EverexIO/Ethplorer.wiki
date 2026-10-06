@@ -1,3 +1,8 @@
+## v1.8 Oct, 2026
+
+* **https://api.worldplorer.com**: World Chain API is now available.
+* **Blastplorer explorer** has become deprecated
+
 ## v1.64 May 28, 2025
 
 * added the ``functionName`` for ``getTxInfo``
