@@ -22,6 +22,7 @@ Please do not overload the servers. See fair usage limits below:
     Requests are limited to 2 per second, 20/min, 100/hour, 1000/24hours, 3000/week.
     Max number of transactions/operations in response: 100
     Max allowed timestamp age: 30 days
+    Max number of token balances in getAddressInfo response: 100
 
 ### Personal key limits
 
@@ -34,6 +35,7 @@ See personal API key usage limits below:
     Requests per second: 10
     Max number of transactions/operations in response: 1000
     Max allowed timestamp age: 1 year
+    Max number of token balances in getAddressInfo response: chain-specific (no limit on Ethereum Mainnet, 1000 on BNB Chain)
 
 # API Index
 
@@ -225,7 +227,9 @@ Additional parameters:
            creationTimestamp:       # contract creation timestamp
         },
         tokenInfo:  # exists if the specified address is a token contract address (same format as token info),
-        tokens: [   # [optional] list of tokens in possession by the address
+        tokens: [   # [optional] list of tokens in possession by the address. Limited to 100 entries for `freekey` (see API Key Limits):
+                    # the balances with the highest USD value are kept, sorted by USD value and then by the time of the last operation, descending.
+                    # Tokens requested with the `token` parameter are returned regardless of the limit.
             {
                 tokenInfo:  # token data (same format as token info),
                 balance:    # token balance (integer, may be slightly inaccurate on huge numbers),
@@ -325,7 +329,7 @@ Additional params
                 address:         # operation target address, if available,
                 from:            # source address, if two addresses were involved,
                 to:              # destination address, if two addresses were involved,
-                value:           # operation value
+                value:           # exact operation value in the smallest unit of the token (decimals not applied; wei for ETH operations), as a string
             },
             ...
         ]
@@ -370,7 +374,7 @@ Additional parameters
                 address:         # operation target address, if available,
                 from:            # source address, if two addresses were involved,
                 to:              # destination address, if two addresses were involved,
-                value:           # operation value
+                value:           # exact operation value in the smallest unit of the token (decimals not applied; wei for ETH operations), as a string
             },
             ...
         ]

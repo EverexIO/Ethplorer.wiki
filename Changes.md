@@ -1,3 +1,9 @@
+## Nov 3, 2026
+
+* ``getTxInfo``: ``rawValue`` is the exact transaction value in wei as a decimal string, as documented and as in ``getAddressTransactions`` (it used to be the value in ETH)
+* ``getAddressHistory``, ``getTokenHistory``: ``value`` is the exact operation value in the smallest unit of the token, as a string
+* ``getAddressInfo``: the ``tokens`` list is limited to 100 balances for ``freekey``; the balances with the highest USD value are kept
+
 ## v1.8 Oct, 2026
 
 * **https://api.worldplorer.com**: World Chain API is now available.
